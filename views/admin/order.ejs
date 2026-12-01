@@ -1,0 +1,33 @@
+<%- include('../partials/head', { title: 'Order #' + order.id }) %>
+<a href="/admin" class="muted">← All orders</a>
+<h1>Order #<%= order.id %> <span class="badge s-<%= order.status %>"><%= STATUSES[order.status] %></span></h1>
+<div class="two-col">
+  <div>
+    <dl class="meta">
+      <dt>Service</dt><dd><%= order.service_name %><%= order.rush ? ' (Rush)' : '' %></dd>
+      <dt>Amount</dt><dd><%= money(order.amount) %></dd>
+      <dt>Customer</dt><dd><%= order.name %> · <a href="mailto:<%= order.email %>"><%= order.email %></a></dd>
+      <dt>Deadline</dt><dd><%= order.deadline || 'None given' %></dd>
+      <dt>Placed</dt><dd><%= order.created_at %> UTC</dd>
+      <dt>Paid</dt><dd><%= order.paid_at ? order.paid_at + ' UTC' : 'Not paid' %></dd>
+      <% if (order.stripe_session_id) { %><dt>Stripe</dt><dd class="muted small"><%= order.stripe_session_id %></dd><% } %>
+      <dt>Customer link</dt><dd class="small"><a href="<%= link %>"><%= link %></a></dd>
+    </dl>
+    <h3>Request</h3>
+    <p class="pre"><%= order.details %></p>
+    <h3>Files</h3>
+    <% if (!files.length) { %><p class="muted">No attachments.</p><% } else { %>
+      <ul><% files.forEach(f => { %><li><a href="/admin/files/<%= f.id %>"><%= f.original_name %></a> <span class="muted">(<%= Math.ceil(f.size / 1024) %> KB)</span></li><% }) %></ul>
+    <% } %>
+  </div>
+  <form method="post" class="form panel">
+    <label>Status
+      <select name="status"><% Object.entries(STATUSES).forEach(([k, v]) => { %><option value="<%= k %>" <%= k === order.status ? 'selected' : '' %>><%= v %></option><% }) %></select>
+    </label>
+    <label class="check"><input type="checkbox" name="notify" checked> Email the customer if status changes</label>
+    <label>Private notes<textarea name="admin_notes" rows="6"><%= order.admin_notes %></textarea></label>
+    <button class="btn">Save</button>
+    <p class="muted small">Refunds are issued from your Stripe dashboard. Set status to "Refunded" here afterwards.</p>
+  </form>
+</div>
+<%- include('../partials/foot') %>

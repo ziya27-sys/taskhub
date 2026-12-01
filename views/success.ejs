@@ -1,0 +1,13 @@
+<%- include('partials/head', { title: 'Thank you' }) %>
+<div class="narrow center">
+  <% if (order.status === 'awaiting_payment') { %>
+    <h1>Payment processing…</h1>
+    <p>We haven't received confirmation from Stripe yet. Refresh this page in a few seconds.</p>
+  <% } else { %>
+    <h1>Thanks, <%= order.name %>!</h1>
+    <p>Order <strong>#<%= order.id %></strong> for <strong><%= order.service_name %></strong> is confirmed. We've sent a receipt to <%= order.email %>.</p>
+  <% } %>
+  <p>Bookmark your order page to check progress:</p>
+  <p><a class="btn" href="<%= link %>">View my order</a></p>
+</div>
+<%- include('partials/foot') %>

@@ -1,0 +1,7 @@
+<%- include('../partials/head', { title: 'Admin login' }) %>
+<div class="narrow" style="max-width:360px">
+  <h1>Admin</h1>
+  <% if (error) { %><div class="alert"><%= error %></div><% } %>
+  <form method="post" class="form"><label>Password<input type="password" name="password" required autofocus></label><button class="btn">Log in</button></form>
+</div>
+<%- include('../partials/foot') %>

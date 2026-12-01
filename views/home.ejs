@@ -1,0 +1,32 @@
+<%- include('partials/head') %>
+<section class="hero">
+  <h1>Get things done by skilled freelancers.</h1>
+  <p>Pick a service, tell us what you need and pay securely. We'll deliver on time or refund you.</p>
+  <a class="btn" href="#services">Browse services</a>
+</section>
+
+<section id="services">
+  <h2>Services</h2>
+  <div class="grid">
+  <% services.forEach(s => { %>
+    <article class="card">
+      <h3><%= s.name %></h3>
+      <p><%= s.blurb %></p>
+      <div class="card-foot">
+        <div><strong><%= money(s.price) %></strong> <span class="muted">· <%= s.days %>-day delivery</span></div>
+        <a class="btn small" href="/order/<%= s.id %>">Order</a>
+      </div>
+    </article>
+  <% }) %>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Describe the task.</strong> Fill in a short form and attach any files.</li>
+    <li><strong>Pay securely.</strong> Checkout is handled by Stripe. We never see your card number.</li>
+    <li><strong>Get it delivered.</strong> Follow progress on your order page and get email updates.</li>
+  </ol>
+</section>
+<%- include('partials/foot') %>

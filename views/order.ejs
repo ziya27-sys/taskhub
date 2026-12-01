@@ -1,0 +1,26 @@
+<%- include('partials/head', { title: 'Order ' + service.name }) %>
+<div class="narrow">
+  <a href="/#services" class="muted">← All services</a>
+  <h1><%= service.name %></h1>
+  <p class="muted"><%= service.blurb %></p>
+  <% if (error) { %><div class="alert"><%= error %></div><% } %>
+  <form method="post" enctype="multipart/form-data" class="form">
+    <label>Your name<input name="name" required maxlength="100" value="<%= values.name || '' %>"></label>
+    <label>Email<input type="email" name="email" required maxlength="200" value="<%= values.email || '' %>"></label>
+    <label>What do you need?
+      <textarea name="details" required minlength="20" maxlength="5000" rows="7" placeholder="Be as specific as you can: goals, style, length, examples you like…"><%= values.details || '' %></textarea>
+    </label>
+    <label>Preferred deadline (optional)<input type="date" name="deadline" value="<%= values.deadline || '' %>"></label>
+    <label>Attachments (optional, up to 5 files, 10 MB each)<input type="file" name="files" multiple></label>
+    <label class="check"><input type="checkbox" name="rush" id="rush" <%= values.rush === 'on' ? 'checked' : '' %>> Rush delivery: about half the usual time (+<%= Math.round((rushMultiplier - 1) * 100) %>%)</label>
+    <label class="check"><input type="checkbox" name="agree" required> I agree to the <a href="/terms" target="_blank">terms</a></label>
+    <div class="total">Total: <strong id="total" data-base="<%= service.price %>" data-mult="<%= rushMultiplier %>"><%= money(service.price) %></strong></div>
+    <button class="btn" type="submit"><%= demoMode ? 'Place demo order' : 'Continue to payment' %></button>
+  </form>
+</div>
+<script>
+  const t = document.getElementById('total'), r = document.getElementById('rush');
+  const upd = () => { const c = r.checked ? Math.round(t.dataset.base * t.dataset.mult) : +t.dataset.base; t.textContent = '$' + (c / 100).toFixed(2); };
+  r.addEventListener('change', upd); upd();
+</script>
+<%- include('partials/foot') %>

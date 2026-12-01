@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= typeof title !== 'undefined' ? title + ' · ' : '' %><%= siteName %></title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<% if (demoMode) { %><div class="demo-bar">Demo mode: Stripe isn't connected, so no card is charged. Add your Stripe keys in <code>.env</code> to take real payments.</div><% } %>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="/"><%= siteName %></a>
+  <nav><a href="/#services">Services</a><a href="/#how">How it works</a></nav>
+</div></header>
+<main class="wrap">

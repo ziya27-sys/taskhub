@@ -1,0 +1,20 @@
+<%- include('partials/head', { title: 'Order #' + order.id }) %>
+<div class="narrow">
+  <h1>Order #<%= order.id %></h1>
+  <p><span class="badge s-<%= order.status %>"><%= STATUSES[order.status] %></span></p>
+  <dl class="meta">
+    <dt>Service</dt><dd><%= order.service_name %><%= order.rush ? ' (Rush)' : '' %></dd>
+    <dt>Amount</dt><dd><%= money(order.amount) %></dd>
+    <dt>Placed</dt><dd><%= order.created_at %> UTC</dd>
+    <% if (order.deadline) { %><dt>Deadline</dt><dd><%= order.deadline %></dd><% } %>
+  </dl>
+  <h3>Your request</h3>
+  <p class="pre"><%= order.details %></p>
+  <% if (order.status === 'awaiting_payment') { %>
+    <form method="post" action="/track/<%= order.id %>/pay">
+      <input type="hidden" name="t" value="<%= order.token %>">
+      <button class="btn">Complete payment</button>
+    </form>
+  <% } %>
+</div>
+<%- include('partials/foot') %>

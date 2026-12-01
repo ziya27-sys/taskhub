@@ -1,0 +1,30 @@
+<%- include('../partials/head', { title: 'Orders' }) %>
+<div class="admin-top"><h1>Orders</h1><form method="post" action="/admin/logout"><button class="btn small ghost">Log out</button></form></div>
+<div class="stats">
+  <div class="stat"><span>Revenue</span><strong><%= money(stats.revenue) %></strong></div>
+  <div class="stat"><span>Open orders</span><strong><%= stats.open %></strong></div>
+  <div class="stat"><span>Completed</span><strong><%= stats.done %></strong></div>
+</div>
+<div class="filters">
+  <a href="/admin" class="<%= !filter ? 'on' : '' %>">All paid</a>
+  <% Object.entries(STATUSES).forEach(([k, v]) => { %><a href="/admin?status=<%= k %>" class="<%= filter === k ? 'on' : '' %>"><%= v %></a><% }) %>
+</div>
+<% if (!orders.length) { %><p class="muted">No orders here yet.</p><% } else { %>
+<div class="table-wrap"><table>
+  <thead><tr><th>#</th><th>Service</th><th>Customer</th><th>Amount</th><th>Deadline</th><th>Status</th><th>Placed</th></tr></thead>
+  <tbody>
+  <% orders.forEach(o => { %>
+    <tr onclick="location='/admin/orders/<%= o.id %>'">
+      <td><a href="/admin/orders/<%= o.id %>"><%= o.id %></a></td>
+      <td><%= o.service_name %><%= o.rush ? ' ⚡' : '' %></td>
+      <td><%= o.name %><br><span class="muted"><%= o.email %></span></td>
+      <td><%= money(o.amount) %></td>
+      <td><%= o.deadline || '—' %></td>
+      <td><span class="badge s-<%= o.status %>"><%= STATUSES[o.status] %></span></td>
+      <td class="muted"><%= o.created_at %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table></div>
+<% } %>
+<%- include('../partials/foot') %>
